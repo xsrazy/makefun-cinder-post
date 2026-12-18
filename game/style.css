@@ -1,0 +1,243 @@
+/* Cinder Post table: ash-navy felt, brass trim, suit colours carry the
+   Signal / Brass / Ember / Gale identity on every card and road. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101b29;
+  color: #f4e4c2;
+  font: 15px system-ui, sans-serif;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, #30434a, transparent 70%),
+    repeating-linear-gradient(120deg, #ffffff03 0 1px, transparent 1px 9px);
+}
+
+button, select {
+  font: inherit;
+  color: inherit;
+  background: #233b45;
+  border: 1px solid #a88a57;
+  border-radius: 6px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { outline: 2px solid #55d8c0; }
+button:disabled { opacity: .4; cursor: default; }
+
+#app { max-width: 1600px; margin: auto; padding: 18px 30px; }
+h1, h2, p { margin: 0; }
+small, .muted { color: #b9b6a6; }
+.eyebrow { letter-spacing: 4px; color: #d9ad65; font-size: 12px; font-weight: 700; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #8d744c;
+  padding-bottom: 10px;
+}
+.brand { font: bold 30px Georgia; letter-spacing: 2px; }
+.score { display: flex; gap: 35px; align-items: center; }
+.score b { font-size: 36px; }
+.you { color: #55d8c0; }
+.rival { color: #f07b60; }
+
+/* Hands */
+.hand {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  min-height: 142px;
+  align-items: center;
+}
+.handlabel { text-align: center; font-size: 11px; letter-spacing: 3px; margin: 7px; }
+.enemyhand { min-height: 105px; }
+.back {
+  width: 76px;
+  height: 102px;
+  border: 2px solid #b78a55;
+  border-radius: 8px;
+  background: repeating-linear-gradient(45deg, #422d35 0 5px, #352633 5px 10px);
+  display: grid;
+  place-items: center;
+  font: 36px Georgia;
+  color: #d9ad65;
+  box-shadow: 0 4px 8px #0008;
+}
+
+/* Cards: cost coin top left, power coin top right, suit mark under the art */
+.card {
+  position: relative;
+  width: 105px;
+  height: 137px;
+  border: 2px solid var(--s);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #35454a, #17232e 65%);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 5px 10px #0007;
+  flex-shrink: 0;
+  transition: transform .15s;
+}
+.card.playable { cursor: pointer; }
+.card.playable:hover, .card.selected {
+  transform: translateY(-9px);
+  outline: 3px solid #55d8c0;
+}
+.card.dim { opacity: .55; }
+.card .cost, .card .power {
+  position: absolute;
+  top: 5px;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  background: #101b29;
+  border: 1px solid var(--s);
+}
+.cost { left: 5px; color: #f4e4c2; }
+.power { right: 5px; color: #55d8c0; }
+.card svg { width: 68px; height: 61px; margin-top: 9px; }
+.card strong { font-size: 11px; text-align: center; line-height: 1.05; }
+.card .effect { font-size: 10px; text-align: center; margin-top: 4px; color: #e0d6bf; }
+.card .suit { font-size: 9px; color: var(--s); letter-spacing: 1px; }
+
+/* Roads */
+.lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.lane {
+  border: 1px solid var(--s);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #432d3544, #14242caa 50%, #15474044);
+  padding: 9px;
+  position: relative;
+}
+.lane.valid { cursor: pointer; box-shadow: inset 0 0 0 2px #55d8c0; }
+.lanehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--s);
+}
+.lanehead b { font-size: 22px; }
+.slots {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  min-height: 110px;
+  align-items: center;
+}
+.slots .card { width: 85px; height: 105px; }
+.slots .card svg { width: 48px; height: 40px; }
+.slots .card .effect { font-size: 9px; }
+.slots .card .cost, .slots .card .power { width: 20px; height: 20px; font-size: 12px; }
+.empty {
+  width: 85px;
+  height: 100px;
+  border: 1px dashed #a6a18a40;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #a6a18a55;
+}
+.balance {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-block: 1px solid #a88a5744;
+  padding: 5px 12px;
+  margin: 5px 0;
+  font-size: 13px;
+}
+.balance b { font-size: 21px; }
+
+/* Footer bar */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #8d744c;
+  padding-top: 8px;
+}
+.primary { background: #d9ad65; color: #14232c; font-weight: 900; }
+.log { font-size: 12px; color: #c4c6b6; max-width: 55%; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.notice { font-size: 12px; color: #d9ad65; }
+.energy { font-size: 22px; font-weight: 800; color: #d9ad65; }
+
+/* Title screen */
+.titlepage {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+.titlepage h1 {
+  font: 900 clamp(64px, 8vw, 130px)/.83 Georgia;
+  color: #f4e4c2;
+  text-shadow: 4px 5px #77533c;
+  letter-spacing: -4px;
+  margin: 22px 0;
+}
+.titlepage h2 { font: 28px Georgia; color: #d9ad65; margin-bottom: 24px; }
+.titlepage p { max-width: 540px; font-size: 19px; line-height: 1.6; margin-bottom: 24px; }
+.hero {
+  position: relative;
+  border: 1px solid #a88a57;
+  border-radius: 50% 50% 10px 10px;
+  overflow: hidden;
+  background: #182b37;
+}
+.hero > svg { width: 100%; display: block; }
+.showcase {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: -90px;
+  position: relative;
+  padding-bottom: 25px;
+}
+.showcase .card { transform: scale(1.15); margin: 0 8px; }
+
+/* Win / loss report */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #08121baf;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.result {
+  width: 550px;
+  text-align: center;
+  background: linear-gradient(150deg, #263e46, #14222e);
+  border: 2px solid #d9ad65;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 20px 80px #000;
+}
+.result h1 { font: 64px Georgia; margin: 15px 0; }
+.result .finalscore { font-size: 62px; font-weight: 900; margin: 15px; }
+.result p { margin: 15px 0 25px; }
+
+/* Compact table on shorter desktop windows */
+@media (max-height: 800px) {
+  #app { padding: 8px 20px; }
+  .hand { min-height: 120px; padding-top: 10px; }
+  .enemyhand { min-height: 78px; padding-top: 0; }
+  .back { height: 78px; width: 60px; }
+  .slots { min-height: 92px; }
+  .slots .card, .empty { height: 90px; }
+  .slots .card svg { height: 28px; }
+  .card { height: 120px; }
+  .card svg { height: 45px; }
+  .handlabel { margin: 3px; }
+}
